@@ -10,15 +10,16 @@ const paraCalculo = (p) => ({
   riscoPiso: p.riscoPiso, riscoTeto: p.riscoTeto, naoPrecificada: p.naoPrecificada,
 });
 
-test("caso de exemplo do deck: totais piso e teto a partir das linhas da Rivet", () => {
+// Caso de exemplo: execução 1802297 da Rivet 1423 (Dasa), conferida linha a linha contra a conta feita à parte em 01/12/2026.
+test("caso de exemplo da Dasa: totais piso e teto a partir das linhas da Rivet", () => {
   const linhas = lerListaDePedidos(exemplo.rivet.lista_de_pedidos);
-  assert.equal(linhas.length, 4);
+  assert.equal(linhas.length, 15);
   const t = totaisDoCaso(linhas.map(paraCalculo));
-  assert.equal(t.riscoPiso, 28146.22);
-  assert.equal(t.riscoTeto, 30295.95);
-  assert.equal(t.valorCalculado, 77460.24);
-  assert.equal(t.naoPrecificadas, 0);
-  assert.deepEqual(somarRisco(linhas), { piso: 28146.22, teto: 30295.95 });
+  assert.equal(t.riscoPiso, 58157.33);
+  assert.equal(t.riscoTeto, 92307.16);
+  assert.equal(t.valorCalculado, 347506.64);
+  assert.equal(t.naoPrecificadas, 7);
+  assert.deepEqual(somarRisco(linhas), { piso: 58157.33, teto: 92307.16 });
 });
 
 test("a soma das linhas bate com o total que a Rivet devolveu (centavos inteiros)", () => {
@@ -28,13 +29,13 @@ test("a soma das linhas bate com o total que a Rivet devolveu (centavos inteiros
   assert.equal(`R$ ${t.riscoTeto.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}`, exemplo.rivet.total_risco_teto);
 });
 
-test("só a linha de Gd em faixa tem piso diferente do teto", () => {
+test("só as linhas de Gd em faixa têm piso diferente do teto", () => {
   const linhas = lerListaDePedidos(exemplo.rivet.lista_de_pedidos);
   const faixa = linhas.filter((l) => l.riscoPiso !== l.riscoTeto);
-  assert.equal(faixa.length, 1);
-  assert.equal(faixa[0].categoria, "Horas extras 50%");
-  assert.equal(faixa[0].gdFaixaPiso, 0.58);
-  assert.equal(faixa[0].gdFaixaTeto, 1);
+  assert.deepEqual(faixa.map((l) => [l.categoria, l.gdFaixaPiso, l.gdFaixaTeto]), [
+    ["Horas extras 90% (apos OJ 394)", 0.56, 1], ["Horas extras 90% (ate OJ 394)", 0.56, 1],
+    ["FGTS 8%", 0.812, 1], ["Multa normativa CCT", 0.73, 1],
+  ]);
 });
 
 test("soma em centavos inteiros não acumula erro de ponto flutuante", () => {
@@ -50,7 +51,8 @@ test("correção do Enter: Gd pontual substitui a faixa e Pc e valor entram na c
   assert.equal(v.corrigida, true);
   assert.equal(v.gdFaixaPiso, null);
   assert.equal(v.riscoPiso, v.riscoTeto);
-  assert.equal(v.riscoPiso, Math.round(842259 * he.pc * 0.8) / 100);
+  assert.equal(he.valorCalculado, 125838.89);
+  assert.equal(v.riscoPiso, Math.round(12583889 * he.pc * 0.8) / 100);
   // sem Gd corrigido, a faixa segue: corrigir só o valor mantém piso e teto distintos
   const so = valoresEfetivos({ ...he, corrigidoValorCalculado: 10000 });
   assert.ok(so.riscoPiso < so.riscoTeto);

@@ -2,7 +2,8 @@
 // Uso: DEMO_MODE=true npx next start -p 3210  e depois  BASE=http://localhost:3210 node scripts/testar-fluxo-demo.mjs
 // Grava no estado em memória: reinicie o servidor demo antes de rodar de novo.
 const BASE = process.env.BASE || "http://localhost:3210";
-const ENTER = "enter@getenter.ai", PIPEK = "pessoa@pipek.demo", CLIENTE = "pessoa@dasa.demo", ESTRANHO = "alguem@exemplo.com";
+// Dasa: por enquanto só a Enter valida (01/12/2026), então quem corrige e valida aqui é a Enter.
+const ENTER = "enter@getenter.ai", VALIDA = ENTER, CLIENTE = "pessoa@dasa.demo", ESTRANHO = "alguem@exemplo.com";
 let falhas = 0;
 const ok = (rotulo, cond, det = "") => { console.log((cond ? "OK   " : "FALHA") + " " + rotulo + (det ? "  | " + det : "")); if (!cond) falhas++; };
 async function api(como, caminho, metodo = "GET", corpo) {
@@ -17,40 +18,40 @@ ok("e-mail de domínio desconhecido é negado", r.status === 403, r.dados.erro);
 r = await api(CLIENTE, "/api/casos");
 ok("Dasa não vê caso em validação", r.status === 200 && r.dados.casos.length === 0);
 
-r = await api(PIPEK, "/api/casos");
+r = await api(VALIDA, "/api/casos");
 const caso = r.dados.casos[0];
-ok("Pipek vê o caso de exemplo no piso e no teto", caso && caso.riscoPiso === 28146.22 && caso.riscoTeto === 30295.95, `${caso?.riscoPiso} a ${caso?.riscoTeto}`);
+ok("Enter vê o caso de exemplo no piso e no teto", caso && caso.riscoPiso === 58157.33 && caso.riscoTeto === 92307.16, `${caso?.riscoPiso} a ${caso?.riscoTeto}`);
 const id = caso.id;
 
 r = await api(CLIENTE, `/api/casos/${id}`);
 ok("Dasa não abre caso em validação", r.status === 400 || r.status === 404, r.dados.erro);
 
-// correção: Pipek corrige o Gd da linha em faixa (horas extras) para 80% pontual
-let d = (await api(PIPEK, `/api/casos/${id}`)).dados;
+// correção: a Enter corrige o Gd da linha em faixa (horas extras) para 80% pontual
+let d = (await api(VALIDA, `/api/casos/${id}`)).dados;
 const he = d.linhas.find((l) => l.pedido.categoria.startsWith("Horas extras")).pedido;
-r = await api(PIPEK, `/api/casos/${id}/pedidos/${he.id}`, "PUT", { gd: 0.8, motivo: "" });
+r = await api(VALIDA, `/api/casos/${id}/pedidos/${he.id}`, "PUT", { gd: 0.8, motivo: "" });
 ok("correção sem motivo é recusada", r.status === 400, r.dados.erro);
-r = await api(PIPEK, `/api/casos/${id}/pedidos/${he.id}`, "PUT", { gd: 1.5, motivo: "teste" });
+r = await api(VALIDA, `/api/casos/${id}/pedidos/${he.id}`, "PUT", { gd: 1.5, motivo: "teste" });
 ok("Gd acima de 100% é recusado", r.status === 400, r.dados.erro);
 r = await api(CLIENTE, `/api/casos/${id}/pedidos/${he.id}`, "PUT", { gd: 0.8, motivo: "teste" });
 ok("Dasa não corrige", r.status >= 400);
-r = await api(PIPEK, `/api/casos/${id}/pedidos/${he.id}`, "PUT", { gd: 0.8, motivo: "Gd conferido na sentença paradigma" });
-ok("Pipek corrige", r.status === 200, r.dados.erro);
-d = (await api(PIPEK, `/api/casos/${id}`)).dados;
+r = await api(VALIDA, `/api/casos/${id}/pedidos/${he.id}`, "PUT", { gd: 0.8, motivo: "Gd conferido na sentença paradigma" });
+ok("Enter corrige", r.status === 200, r.dados.erro);
+d = (await api(VALIDA, `/api/casos/${id}`)).dados;
 const l = d.linhas.find((x) => x.pedido.id === he.id).efetivo;
 ok("linha corrigida: Gd pontual, piso igual ao teto", l.corrigida && l.riscoPiso === l.riscoTeto, `${l.riscoPiso}`);
-ok("total reflete a correção (piso sobe, teto cai)", d.totais.riscoPiso > 28146.22 && d.totais.riscoTeto < 30295.95, `${d.totais.riscoPiso} a ${d.totais.riscoTeto}`);
-r = await api(PIPEK, `/api/casos/${id}/pedidos/${he.id}`, "DELETE");
-d = (await api(PIPEK, `/api/casos/${id}`)).dados;
-ok("desfazer correção volta a 28.146,22 a 30.295,95", d.totais.riscoPiso === 28146.22 && d.totais.riscoTeto === 30295.95);
+ok("total reflete a correção (piso sobe, teto cai)", d.totais.riscoPiso > 58157.33 && d.totais.riscoTeto < 92307.16, `${d.totais.riscoPiso} a ${d.totais.riscoTeto}`);
+r = await api(VALIDA, `/api/casos/${id}/pedidos/${he.id}`, "DELETE");
+d = (await api(VALIDA, `/api/casos/${id}`)).dados;
+ok("desfazer correção volta a 58.157,33 a 92.307,16", d.totais.riscoPiso === 58157.33 && d.totais.riscoTeto === 92307.16);
 
 r = await api(CLIENTE, `/api/casos/${id}/alcada`, "POST", { acao: "liberar", valor: 10000 });
 ok("alçada antes do envio é recusada", r.status >= 400, r.dados.erro);
 r = await api(CLIENTE, `/api/casos/${id}/validar`, "POST");
 ok("Dasa não valida", r.status >= 400);
-r = await api(PIPEK, `/api/casos/${id}/validar`, "POST");
-ok("Pipek valida e envia", r.status === 200);
-r = await api(PIPEK, `/api/casos/${id}/pedidos/${he.id}`, "PUT", { gd: 0.8, motivo: "tarde" });
+r = await api(VALIDA, `/api/casos/${id}/validar`, "POST");
+ok("Enter valida e envia", r.status === 200);
+r = await api(VALIDA, `/api/casos/${id}/pedidos/${he.id}`, "PUT", { gd: 0.8, motivo: "tarde" });
 ok("depois do envio a correção fica travada", r.status === 400, r.dados.erro);
 
 r = await api(CLIENTE, "/api/casos");
@@ -91,7 +92,7 @@ r = await api(CLIENTE, `/api/casos/${id}/alcada`, "POST", { acao: "desfazer", mo
 ok("com acordo fechado não desfaz a alçada", r.status === 400, r.dados.erro);
 
 r = await api(CLIENTE, "/api/alcadas");
-ok("lista de alçadas com risco no piso e no teto", r.dados.linhas.length === 1 && r.dados.linhas[0].riscoPisoAtual === 28146.22 && r.dados.linhas[0].riscoTetoAtual === 30295.95);
+ok("lista de alçadas com risco no piso e no teto", r.dados.linhas.length === 1 && r.dados.linhas[0].riscoPisoAtual === 58157.33 && r.dados.linhas[0].riscoTetoAtual === 92307.16);
 r = await api(ENTER, "/api/auditoria");
 const acoes = r.dados.eventos.map((e) => e.acao);
 for (const a of ["caso_entrou", "correcao_pedido", "correcao_desfeita", "risco_liberado", "alcada_liberada", "alcada_desfeita", "alcada_parametro", "alcada_aguardando_aprovacao", "alcada_aprovada", "negociacao"]) ok(`auditoria registra ${a}`, acoes.includes(a));

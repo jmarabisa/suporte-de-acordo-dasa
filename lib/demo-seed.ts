@@ -1,4 +1,5 @@
-// Semente do modo demo. PROVISÓRIO: ainda o caso de exemplo da Rede Américas (saída real da Rivet 1343); trocar pela saída da 1423 (README, Porte para a Dasa).
+// Semente do modo demo: execução real 1802297 da Rivet 1423 (Dasa), com nome do reclamante e do advogado trocados.
+// Para trocar o caso: scripts/gerar-caso-exemplo.mjs.
 import exemplo from "../data/caso_exemplo.json";
 import { aplicarSemente } from "./demo-seed-aplicar";
 import type { Banco } from "./db";
