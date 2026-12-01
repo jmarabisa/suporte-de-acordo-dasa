@@ -95,7 +95,7 @@ export function Shell({ ativa, children, cheia }: { ativa: string; children: (eu
         </nav>
         <span style={{ marginLeft: "auto", fontSize: 13, opacity: 0.8, whiteSpace: "nowrap" }}>{eu.email}</span>
       </header>
-      {eu.demo && <div className="faixa-demo">Modo demo: Postgres embutido com um caso de exemplo provisório (da Rede Américas, até a Rivet da Dasa fechar com valor) e as premissas reais da Dasa. Nada é gravado em banco de produção.</div>}
+      {eu.demo && <div className="faixa-demo">Modo demo: Postgres embutido com um caso real da Dasa (nomes trocados) e as premissas reais da Dasa. Nada é gravado em banco de produção.</div>}
       <main className={cheia ? "pagina-cheia" : "pagina"}>{children(eu)}</main>
     </>
   );
