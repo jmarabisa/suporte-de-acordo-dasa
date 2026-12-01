@@ -1,0 +1,5 @@
+/* Webfonts — Geist (primary sans) + Geist Mono (display / mono).
+   The Figma file specifies "Geist Mono" Light for display/labels. Geist is the
+   companion sans. Both are loaded from Google Fonts. If you have the original
+   font binaries, drop them in assets/fonts/ and replace this with @font-face. */
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@300;400;500;600&display=swap');

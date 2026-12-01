@@ -1,0 +1,47 @@
+/* ENTER — Semantic bridge.
+   Canonical tokens live in fig-tokens.css (the Figma Variables: colors, bg,
+   text, stroke, light + dark). This file only adds the friendly aliases the
+   components use, mapped onto those real tokens so they theme automatically.
+   The real text/bg/stroke semantic tokens are owned by fig-tokens (incl. dark
+   mode) and are not redefined here. */
+:root {
+  /* Raw ramp conveniences (alias the canonical --colors-* set) */
+  --gray-50:  var(--colors-gray-50);
+  --gray-100: var(--colors-gray-100);
+  --gray-200: var(--colors-gray-200);
+  --gray-400: var(--colors-gray-400);
+  --gray-600: var(--colors-gray-600);
+  --gray-900: var(--colors-gray-900);
+  --gray-950: var(--colors-gray-950);
+  --orange-300: var(--colors-orange-300);
+  --orange-400: var(--colors-orange-400);
+  --orange-500: var(--colors-orange-400);
+
+  /* Surfaces */
+  --surface-page:    var(--colors-gray-50);
+  --surface-card:    var(--colors-neutral-white);
+  --surface-sunken:  var(--colors-gray-100);
+  --surface-inverse: var(--bg-inverse);
+  --surface-brand:   var(--bg-brand);
+
+  /* Borders — the genuine stroke system (translucent black/white) */
+  --border-subtle:  var(--stroke-tertiary);
+  --border-default: var(--stroke-secondary);
+  --border-strong:  var(--stroke-primary);
+
+  /* Icons follow text */
+  --icon-stroke: var(--text-primary);
+  --icon-muted:  var(--text-tertiary);
+  --icon-brand:  var(--text-brand);
+
+  /* Focus */
+  --focus-ring:   var(--text-brand);
+  --focus-shadow: 0 0 0 3px var(--colors-opacity-brand-25);
+}
+
+/* Dark surfaces (text/bg/stroke semantics already flip via fig-tokens) */
+:root[data-theme="dark"], .dark {
+  --surface-page:   var(--colors-tintedgray-950);
+  --surface-card:   var(--colors-tintedgray-900);
+  --surface-sunken: var(--colors-tintedgray-800);
+}
