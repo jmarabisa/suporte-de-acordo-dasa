@@ -20,10 +20,12 @@ Cópia do app da Rede Américas (`jmarabisa/suporte-de-acordo-rede-americas`, co
 | Logo e ícone da aba | Rede Américas | Dasa |
 | Link do caso na plataforma | `customer=rede-das-americas` | `customer=dasa` |
 
+Quem valida: por enquanto só a Enter (decisão do João, 01/12/2026). O grupo do escritório segue no código, mas `DASA_DOMINIOS_PIPEK` fica vazio, então ninguém entra nele; os textos da tela dizem "Em validação (Enter)". Para um escritório passar a validar: preencher o domínio e voltar os textos.
+
 Pendente antes do deploy:
 - `data/caso_exemplo.json` (modo demo e testes de totais, encargos e laudos) e `tests/fixtures/*_execucoes_reais.json` ainda são da Rede Américas. Trocar pela saída real da Rivet 1423 depois que o card 33762 tiver o SQL completo e uma execução fechar com valor, e refazer os números esperados dos testes.
 - Banco de laudos por local: a Rivet da Dasa v1 não tem base, então o cartão de laudos mostra "não consultado".
-- Projeto no Railway, banco e credenciais: nada criado. Nenhum push na `main`.
+- Railway: projeto `suporte-de-acordo-dasa` criado em 01/12/2026 no workspace Enter Apps (id `f1f705eb-0743-41b0-84cb-25f8cff26a26`), serviço `web` ligado à `main` deste repositório, com `npm run migrate` antes de subir e checagem em `/api/health` (mesma configuração do app da Rede Américas). Falta o Control Room: configurar o projeto mantendo os serviços, acesso interno com login Google, domínio no ingresso, conexões da plataforma (`ENTER_POSTGRES_MAIN_URL`) e do banco do app (`ENTER_POSTGRES_AID_URL`) e a credencial da plataforma (`ENTER_REFRESH_TOKEN` e `ENTER_COGNITO_DEVICE_KEY`, ou `ENTER_API_TOKEN`).
 
 ## Rodar em modo demo
 

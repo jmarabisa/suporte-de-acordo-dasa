@@ -4,7 +4,7 @@ import { ICONE_CLIENTE } from "@/lib/icone-da-aba";
 
 export const metadata: Metadata = {
   title: "Suporte de Acordo · Dasa",
-  description: "Pipek e Enter validam o cálculo de risco; a Dasa libera a alçada de acordo por caso.",
+  description: "A Enter valida o cálculo de risco; a Dasa libera a alçada de acordo por caso.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

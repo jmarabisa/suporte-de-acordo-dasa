@@ -33,7 +33,7 @@ function Kv({ k, v }: { k: string; v: ReactNode }) {
 }
 
 function selo(caso: any, alcada: any, recusa: any, novaAudiencia: any): { texto: string; classe: string } {
-  if (caso.estagio === "validacao") return { texto: "Em validação (Pipek e Enter)", classe: "" };
+  if (caso.estagio === "validacao") return { texto: "Em validação (Enter)", classe: "" };
   if (novaAudiencia) return { texto: "Nova audiência: falta a alçada", classe: "alerta" };
   if (alcada?.status === "liberada") return { texto: "Alçada liberada", classe: "ok" };
   if (alcada?.status === "aguardando_aprovacao") return { texto: "Aguardando aprovação da Enter", classe: "alerta" };
@@ -231,7 +231,7 @@ export function DetalheCaso({ id, eu, aoMudar }: { id: string; eu: Eu; aoMudar: 
 
         {emValidacao && (
           <p className="detalhe-linha" style={{ marginTop: 0 }}>
-            {d.podeValidar ? "Ao validar, o caso vai para a Dasa, que vê o risco e libera a alçada. As correções ficam travadas." : "A Pipek e a Enter validam este caso antes de ele chegar à Dasa."}
+            {d.podeValidar ? "Ao validar, o caso vai para a Dasa, que vê o risco e libera a alçada. As correções ficam travadas." : "A Enter valida este caso antes de ele chegar à Dasa."}
           </p>
         )}
         </>)}

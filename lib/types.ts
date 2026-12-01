@@ -2,7 +2,7 @@ export type Grupo = "pipek" | "enter" | "dasa";
 export const ROTULO_GRUPO: Record<Grupo, string> = { pipek: "Pipek", enter: "Enter", dasa: "Dasa" };
 
 export type Estagio = "validacao" | "dasa";
-export const ROTULO_ESTAGIO: Record<Estagio, string> = { validacao: "Em validação (Pipek e Enter)", dasa: "Com a Dasa" };
+export const ROTULO_ESTAGIO: Record<Estagio, string> = { validacao: "Em validação (Enter)", dasa: "Com a Dasa" };
 
 export interface Caso {
   id: string;
