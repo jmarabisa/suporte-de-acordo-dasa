@@ -1,0 +1,28 @@
+{
+  "name": "suporte-de-acordo-dasa",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "migrate": "node scripts/migrate.mjs",
+    "test": "NODE_NO_WARNINGS=1 node --test \"tests/**/*.test.mjs\""
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "0.2.17",
+    "lucide-react": "0.417.0",
+    "next": "14.2.35",
+    "pdfkit": "0.15.0",
+    "pg": "8.12.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "20.14.10",
+    "@types/pdfkit": "0.13.4",
+    "@types/pg": "8.11.6",
+    "@types/react": "18.3.3",
+    "typescript": "5.5.3"
+  }
+}

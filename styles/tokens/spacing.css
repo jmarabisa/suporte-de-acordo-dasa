@@ -1,0 +1,76 @@
+/* ───────────────────────────────────────────────────────────────────
+   ENTER — Spacing, radii, shadows
+   The system is built on an 8px grid (the icon frames sit on 16/24 px
+   steps). Radii are small and technical (5px frame radius on the icon
+   tiles). Elevation is restrained — thin borders over heavy shadows.
+   ─────────────────────────────────────────────────────────────────── */
+:root {
+  /* Spacing — 4px base, 8px rhythm */
+  --space-0: 0;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;   /* icon tile inset */
+  --space-5: 20px;
+  --space-6: 24px;   /* icon size (24) */
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;  /* cover margin */
+
+  /* Icon sizes — the two variants shipped in the file */
+  --icon-sm: 16px;
+  --icon-md: 24px;
+  --icon-lg: 32px;
+
+  /* Radii — technical, tight */
+  --radius-xs: 2px;
+  --radius-sm: 4px;   /* shape-border-rounded-sm */
+  --radius-md: 6px;   /* shape-border-rounded-md */
+  --radius-lg: 8px;   /* shape-border-rounded-lg */
+  --radius-xl: 12px;  /* shape-border-rounded-xl */
+  --radius-full: 9999px;
+
+  /* Borders */
+  --border-width: 1px;
+
+  /* Shadows — soft, neutral, used sparingly */
+  --shadow-xs: 0 1px 2px rgba(10, 10, 10, 0.06);
+  --shadow-sm: 0 1px 3px rgba(10, 10, 10, 0.08), 0 1px 2px rgba(10, 10, 10, 0.06);
+  --shadow-md: 0 4px 12px rgba(10, 10, 10, 0.08);
+  --shadow-lg: 0 12px 32px rgba(10, 10, 10, 0.12);
+  --focus-shadow: 0 0 0 3px color-mix(in srgb, var(--focus-ring) 35%, transparent);
+}
+
+/* Motion — used by Button/Loader spinners */
+@keyframes enter-spin { to { transform: rotate(360deg); } }
+@keyframes enter-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+
+/* Pulsação do selo de audiência de hoje/amanhã (components/SeloAudiencia.tsx): um anel suave que se abre e some
+   em 2,6 s. Não pisca nem muda a opacidade do texto. Com "reduzir movimento" ligado o destaque fica parado. */
+@keyframes selo-audiencia-pulso {
+  0%   { box-shadow: 0 0 0 0 rgba(185, 28, 28, 0.35); }
+  70%  { box-shadow: 0 0 0 5px rgba(185, 28, 28, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(185, 28, 28, 0); }
+}
+.selo-audiencia-pulsa { animation: selo-audiencia-pulso 2.6s ease-out infinite; }
+
+/* Pulsação da tag do resultado da perícia (components/TagResultadoLaudo.tsx): mesmo anel suave, verde para laudo favorável
+   e vermelho para desfavorável. */
+@keyframes selo-laudo-pulso-verde {
+  0%   { box-shadow: 0 0 0 0 rgba(6, 118, 71, 0.40); }
+  70%  { box-shadow: 0 0 0 6px rgba(6, 118, 71, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(6, 118, 71, 0); }
+}
+@keyframes selo-laudo-pulso-vermelho {
+  0%   { box-shadow: 0 0 0 0 rgba(185, 28, 28, 0.40); }
+  70%  { box-shadow: 0 0 0 6px rgba(185, 28, 28, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(185, 28, 28, 0); }
+}
+.selo-laudo-pulsa-verde { animation: selo-laudo-pulso-verde 2.6s ease-out infinite; }
+.selo-laudo-pulsa-vermelho { animation: selo-laudo-pulso-vermelho 2.6s ease-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .selo-audiencia-pulsa, .selo-laudo-pulsa-verde, .selo-laudo-pulsa-vermelho { animation: none; }
+}

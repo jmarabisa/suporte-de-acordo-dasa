@@ -1,0 +1,301 @@
+/* Generated from Figma Variables. First mode = :root default.
+   FLOAT tokens are unitless — multiply by 1px in calc() where a length is needed. */
+
+:root {
+  --bg-accent: var(--colors-cyan-100); /* @kind color */
+  --bg-brand-bg-primary: var(--colors-orange-100); /* @kind color */
+  --bg-brand-light: var(--colors-orange-200); /* @kind color */
+  --bg-brand-on-primary: var(--colors-orange-900); /* @kind color */
+  --bg-brand: var(--colors-orange-300); /* @kind color */
+  --bg-critical: var(--colors-red-100); /* @kind color */
+  --bg-cyan-bg-secondary: var(--colors-cyan-500); /* @kind color */
+  --bg-disabled: var(--colors-gray-200); /* @kind color */
+  --bg-green-bg-secondary: var(--colors-green-500); /* @kind color */
+  --bg-green-on-secondary: var(--colors-green-200); /* @kind color */
+  --bg-information: var(--colors-purple-200); /* @kind color */
+  --bg-interaction-brand-actived: var(--colors-opacity-black-00); /* @kind color */
+  --bg-interaction-brand-disabled: var(--colors-opacity-black-05); /* @kind color */
+  --bg-interaction-brand-hovered: var(--colors-opacity-black-05); /* @kind color */
+  --bg-interaction-brand-pressed: var(--colors-opacity-black-10); /* @kind color */
+  --bg-interaction-brand-selected: var(--colors-opacity-black-05); /* @kind color */
+  --bg-interaction-neutral-actived: var(--colors-opacity-black-00); /* @kind color */
+  --bg-interaction-neutral-disabled: var(--colors-opacity-black-05); /* @kind color */
+  --bg-interaction-neutral-hovered: var(--colors-opacity-black-05); /* @kind color */
+  --bg-interaction-neutral-pressed: var(--colors-opacity-black-10); /* @kind color */
+  --bg-interaction-neutral-selected: var(--colors-opacity-black-05); /* @kind color */
+  --bg-inverse: var(--colors-tintedgray-950); /* @kind color */
+  --bg-primary: var(--colors-neutral-white); /* @kind color */
+  --bg-purple-bg-primary: var(--colors-purple-200); /* @kind color */
+  --bg-purple-on-primary: var(--colors-purple-800); /* @kind color */
+  --bg-red-bg-primary: var(--colors-red-100); /* @kind color */
+  --bg-red-bg-secondary: var(--colors-red-400); /* @kind color */
+  --bg-red-on-primary: var(--colors-red-500); /* @kind color */
+  --bg-red-on-secondary: var(--colors-red-50); /* @kind color */
+  --bg-secondary-2: var(--colors-gray-50); /* @kind color */
+  --bg-secondary-3: var(--colors-gray-100); /* @kind color */
+  --bg-secondary: var(--colors-gray-50); /* @kind color */
+  --bg-success: var(--colors-green-100); /* @kind color */
+  --bg-surface: var(--colors-opacity-black-05); /* @kind color */
+  --bg-tertiary-2: var(--colors-gray-100); /* @kind color */
+  --bg-tertiary: var(--colors-gray-200); /* @kind color */
+  --bg-warning: var(--colors-yellow-100); /* @kind color */
+  --bg-yellow-bg-primary: var(--colors-yellow-100); /* @kind color */
+  --bg-yellow-bg-secondary: var(--colors-yellow-300); /* @kind color */
+  --bg-yellow-on-primary-2: var(--colors-yellow-500); /* @kind color */
+  --bg-yellow-on-primary: var(--colors-yellow-700); /* @kind color */
+  --bg-yellow-on-secondary: var(--colors-yellow-700); /* @kind color */
+  --colors-cyan-100: rgb(200,246,255); /* @kind color */
+  --colors-cyan-200: rgb(149,235,255); /* @kind color */
+  --colors-cyan-400: rgb(56,191,227); /* @kind color */
+  --colors-cyan-500: rgb(47,159,198); /* @kind color */
+  --colors-cyan-50: rgb(234,254,255); /* @kind color */
+  --colors-cyan-700: rgb(32,101,130); /* @kind color */
+  --colors-cyan-800: rgb(25,77,98); /* @kind color */
+  --colors-gray-100: rgb(245,245,245); /* @kind color */
+  --colors-gray-200: rgb(229,229,229); /* @kind color */
+  --colors-gray-400: rgb(161,161,161); /* @kind color */
+  --colors-gray-50: rgb(250,250,250); /* @kind color */
+  --colors-gray-600: rgb(82,82,82); /* @kind color */
+  --colors-gray-900-2: rgb(23,23,23); /* @kind color */
+  --colors-gray-900: rgb(23,23,23); /* @kind color */
+  --colors-gray-950: rgb(10,10,10); /* @kind color */
+  --colors-green-100: rgb(217,246,199); /* @kind color */
+  --colors-green-200: rgb(178,236,143); /* @kind color */
+  --colors-green-400: rgb(80,179,49); /* @kind color */
+  --colors-green-500: rgb(67,150,39); /* @kind color */
+  --colors-green-50: rgb(241,252,235); /* @kind color */
+  --colors-green-600: rgb(56,123,31); /* @kind color */
+  --colors-green-700: rgb(46,98,25); /* @kind color */
+  --colors-green-800: rgb(35,74,19); /* @kind color */
+  --colors-neutral-black: rgb(0,0,0); /* @kind color */
+  --colors-neutral-white: rgb(255,255,255); /* @kind color */
+  --colors-opacity-black-00: rgba(0,0,0,0); /* @kind color */
+  --colors-opacity-black-05: rgba(0,0,0,0.05); /* @kind color */
+  --colors-opacity-black-10: rgba(0,0,0,0.1); /* @kind color */
+  --colors-opacity-black-15: rgba(0,0,0,0.15); /* @kind color */
+  --colors-opacity-brand-25: rgba(255,174,53,0.25); /* @kind color */
+  --colors-opacity-brand-50: rgba(255,174,53,0.5); /* @kind color */
+  --colors-opacity-tintedgray-05: rgba(248,249,250,0.05); /* @kind color */
+  --colors-opacity-white-00: rgba(255,255,255,0); /* @kind color */
+  --colors-opacity-white-05: rgba(255,255,255,0.05); /* @kind color */
+  --colors-opacity-white-100: rgb(255,255,255); /* @kind color */
+  --colors-opacity-white-10: rgba(255,255,255,0.1); /* @kind color */
+  --colors-opacity-white-15: rgba(255,255,255,0.15); /* @kind color */
+  --colors-orange-100: rgb(255,238,196); /* @kind color */
+  --colors-orange-200: rgb(255,217,138); /* @kind color */
+  --colors-orange-300: rgb(255,174,53); /* @kind color */
+  --colors-orange-400: rgb(227,141,31); /* @kind color */
+  --colors-orange-800: rgb(98,50,16); /* @kind color */
+  --colors-orange-900: rgb(69,36,13); /* @kind color */
+  --colors-purple-200: rgb(226,217,238); /* @kind color */
+  --colors-purple-400: rgb(174,147,212); /* @kind color */
+  --colors-purple-500: rgb(148,114,194); /* @kind color */
+  --colors-purple-50: rgb(250,247,251); /* @kind color */
+  --colors-purple-700: rgb(99,71,148); /* @kind color */
+  --colors-purple-800: rgb(77,55,121); /* @kind color */
+  --colors-red-100: rgb(255,215,209); /* @kind color */
+  --colors-red-200: rgb(255,175,163); /* @kind color */
+  --colors-red-400: rgb(227,86,71); /* @kind color */
+  --colors-red-500: rgb(198,69,59); /* @kind color */
+  --colors-red-50: rgb(255,240,237); /* @kind color */
+  --colors-red-700: rgb(130,42,40); /* @kind color */
+  --colors-red-800: rgb(98,31,31); /* @kind color */
+  --colors-tintedgray-100-2: rgb(240,241,244); /* @kind color */
+  --colors-tintedgray-100: rgb(240,241,244); /* @kind color */
+  --colors-tintedgray-400: rgb(168,172,185); /* @kind color */
+  --colors-tintedgray-500: rgb(142,145,160); /* @kind color */
+  --colors-tintedgray-50: rgb(248,249,250); /* @kind color */
+  --colors-tintedgray-600: rgb(116,119,137); /* @kind color */
+  --colors-tintedgray-800: rgb(69,73,87); /* @kind color */
+  --colors-tintedgray-900: rgb(34,36,44); /* @kind color */
+  --colors-tintedgray-950: rgb(23,24,30); /* @kind color */
+  --colors-yellow-100: rgb(255,250,219); /* @kind color */
+  --colors-yellow-200: rgb(255,235,133); /* @kind color */
+  --colors-yellow-300: rgb(255,213,52); /* @kind color */
+  --colors-yellow-400: rgb(227,179,32); /* @kind color */
+  --colors-yellow-500: rgb(198,152,28); /* @kind color */
+  --colors-yellow-50: rgb(254,253,234); /* @kind color */
+  --colors-yellow-700: rgb(130,99,21); /* @kind color */
+  --colors-yellow-800: rgb(98,75,16); /* @kind color */
+  --colors-yellow-900: rgb(69,52,12); /* @kind color */
+  --gap-0-5: 2;
+  --gap-0: 0;
+  --gap-1-5: 6;
+  --gap-10: 40;
+  --gap-11: 44;
+  --gap-12: 48;
+  --gap-16: 64;
+  --gap-1: 4;
+  --gap-2-5: 10;
+  --gap-20: 80;
+  --gap-24: 96;
+  --gap-2: 8;
+  --gap-3-5: 14;
+  --gap-32: 128;
+  --gap-3: 12;
+  --gap-4: 16;
+  --gap-5: 20;
+  --gap-6: 24;
+  --gap-7: 28;
+  --gap-8: 32;
+  --gap-px: 1;
+  --opacity-0: 0; /* @kind other */
+  --opacity-100: 100; /* @kind other */
+  --opacity-20: 20; /* @kind other */
+  --opacity-25: 25; /* @kind other */
+  --opacity-40: 40; /* @kind other */
+  --opacity-60: 60; /* @kind other */
+  --opacity-80: 80; /* @kind other */
+  --opacity-90: 90; /* @kind other */
+  --shape-border-rounded-2xl: 16;
+  --shape-border-rounded-3xl: 24;
+  --shape-border-rounded-full: 9999;
+  --shape-border-rounded-lg: 8;
+  --shape-border-rounded-md: 6;
+  --shape-border-rounded-none: 0;
+  --shape-border-rounded-sm: 4;
+  --shape-border-rounded-xl: 12;
+  --shape-border-rounded-xs: 2;
+  --shape-border-width-sm: 2; /* @kind spacing */
+  --shape-border-width-xs: 1; /* @kind spacing */
+  --shape-size-0-5: 2;
+  --shape-size-10: 40;
+  --shape-size-11: 44;
+  --shape-size-12: 48;
+  --shape-size-14: 56;
+  --shape-size-20: 80;
+  --shape-size-24: 96;
+  --shape-size-32: 128;
+  --shape-size-3: 12;
+  --shape-size-40: 160;
+  --shape-size-4: 16;
+  --shape-size-56: 224;
+  --shape-size-5: 20;
+  --shape-size-6: 24;
+  --shape-size-7: 28;
+  --shape-size-80: 320;
+  --shape-size-8: 32;
+  --shape-size-96: 384;
+  --shape-size-9: 36;
+  --shape-size-px: 1;
+  --shape-stroke-1: 1;
+  --stroke-accent: var(--colors-cyan-500); /* @kind color */
+  --stroke-brand: var(--colors-opacity-white-15); /* @kind color */
+  --stroke-critical: var(--colors-red-500); /* @kind color */
+  --stroke-disabled: var(--colors-opacity-black-05); /* @kind color */
+  --stroke-focus: var(--colors-neutral-black); /* @kind color */
+  --stroke-highlight: var(--colors-cyan-400); /* @kind color */
+  --stroke-information: var(--colors-purple-500); /* @kind color */
+  --stroke-primary: var(--colors-opacity-black-15); /* @kind color */
+  --stroke-secondary: var(--colors-opacity-black-10); /* @kind color */
+  --stroke-success: var(--colors-green-500); /* @kind color */
+  --stroke-tertiary: var(--colors-opacity-black-05); /* @kind color */
+  --stroke-warning: var(--colors-yellow-500); /* @kind color */
+  --text-accent: var(--colors-cyan-700); /* @kind color */
+  --text-brand: var(--colors-orange-400); /* @kind color */
+  --text-critical: var(--colors-red-700); /* @kind color */
+  --text-disabled-2: var(--colors-gray-400); /* @kind color */
+  --text-disabled: var(--colors-gray-400); /* @kind color */
+  --text-information: var(--colors-purple-700); /* @kind color */
+  --text-inverse: var(--colors-gray-50); /* @kind color */
+  --text-on-brand: var(--colors-gray-950); /* @kind color */
+  --text-primary-2: var(--colors-gray-900-2); /* @kind color */
+  --text-primary: var(--colors-gray-900); /* @kind color */
+  --text-secondary: var(--colors-gray-600); /* @kind color */
+  --text-success: var(--colors-green-700); /* @kind color */
+  --text-tertiary: var(--colors-gray-400); /* @kind color */
+  --text-warning: var(--colors-yellow-700); /* @kind color */
+  --typography-font-family-display: "Geist";
+  --typography-font-family-heading: "Geist";
+  --typography-font-family-paragraph: "Geist";
+  --typography-font-family-primary: "Geist";
+  --typography-font-family-secondary: "Geist Mono";
+  --typography-font-letter-spacing-normal: 0;
+  --typography-font-letter-spacing-tight: -0.4;
+  --typography-font-letter-spacing-widest: 1.6;
+  --typography-font-size-dxs: 48;
+  --typography-font-size-hlg: 40;
+  --typography-font-size-hmd: 36;
+  --typography-font-size-hsm: 32;
+  --typography-font-size-hxs: 28;
+  --typography-font-size-lg: 18;
+  --typography-font-size-md: 16;
+  --typography-font-size-sm: 14;
+  --typography-font-size-xl: 20;
+  --typography-font-size-xs: 12;
+  --typography-font-size-xxl: 24;
+  --typography-font-size-xxs: 10;
+  --typography-font-weight-medium: "medium"; /* @kind other */
+  --typography-font-weight-regular: "regular"; /* @kind other */
+}
+
+:root[data-theme="dark"], .dark {
+  --bg-accent: var(--colors-cyan-800); /* @kind color */
+  --bg-brand-bg-primary: var(--colors-orange-900); /* @kind color */
+  --bg-brand-light: var(--colors-orange-800); /* @kind color */
+  --bg-brand-on-primary: var(--colors-orange-100); /* @kind color */
+  --bg-brand: var(--colors-orange-300); /* @kind color */
+  --bg-critical: var(--colors-red-800); /* @kind color */
+  --bg-cyan-bg-secondary: var(--colors-cyan-400); /* @kind color */
+  --bg-disabled: var(--colors-tintedgray-900); /* @kind color */
+  --bg-green-bg-secondary: var(--colors-green-600); /* @kind color */
+  --bg-green-on-secondary: var(--colors-green-100); /* @kind color */
+  --bg-information: var(--colors-purple-800); /* @kind color */
+  --bg-interaction-brand-actived: var(--colors-opacity-black-00); /* @kind color */
+  --bg-interaction-brand-disabled: var(--colors-opacity-white-05); /* @kind color */
+  --bg-interaction-brand-hovered: var(--colors-opacity-black-05); /* @kind color */
+  --bg-interaction-brand-pressed: var(--colors-opacity-black-10); /* @kind color */
+  --bg-interaction-brand-selected: var(--colors-opacity-black-05); /* @kind color */
+  --bg-interaction-neutral-actived: var(--colors-opacity-white-00); /* @kind color */
+  --bg-interaction-neutral-disabled: var(--colors-opacity-white-05); /* @kind color */
+  --bg-interaction-neutral-hovered: var(--colors-opacity-white-05); /* @kind color */
+  --bg-interaction-neutral-pressed: var(--colors-opacity-white-10); /* @kind color */
+  --bg-interaction-neutral-selected: var(--colors-opacity-white-05); /* @kind color */
+  --bg-inverse: var(--colors-tintedgray-50); /* @kind color */
+  --bg-primary: var(--colors-tintedgray-950); /* @kind color */
+  --bg-purple-bg-primary: var(--colors-purple-800); /* @kind color */
+  --bg-purple-on-primary: var(--colors-purple-200); /* @kind color */
+  --bg-red-bg-primary: var(--colors-red-800); /* @kind color */
+  --bg-red-bg-secondary: var(--colors-red-400); /* @kind color */
+  --bg-red-on-primary: var(--colors-red-100); /* @kind color */
+  --bg-red-on-secondary: var(--colors-red-50); /* @kind color */
+  --bg-secondary-2: var(--colors-tintedgray-900); /* @kind color */
+  --bg-secondary-3: var(--colors-tintedgray-900); /* @kind color */
+  --bg-secondary: var(--colors-tintedgray-900); /* @kind color */
+  --bg-success: var(--colors-green-800); /* @kind color */
+  --bg-surface: var(--colors-opacity-tintedgray-05); /* @kind color */
+  --bg-tertiary-2: var(--colors-tintedgray-800); /* @kind color */
+  --bg-tertiary: var(--colors-tintedgray-800); /* @kind color */
+  --bg-warning: var(--colors-yellow-800); /* @kind color */
+  --bg-yellow-bg-primary: var(--colors-yellow-900); /* @kind color */
+  --bg-yellow-bg-secondary: var(--colors-yellow-400); /* @kind color */
+  --bg-yellow-on-primary-2: var(--colors-yellow-400); /* @kind color */
+  --bg-yellow-on-primary: var(--colors-yellow-100); /* @kind color */
+  --bg-yellow-on-secondary: var(--colors-yellow-800); /* @kind color */
+  --stroke-accent: var(--colors-cyan-500); /* @kind color */
+  --stroke-brand: var(--colors-opacity-white-15); /* @kind color */
+  --stroke-critical: var(--colors-red-400); /* @kind color */
+  --stroke-disabled: var(--colors-opacity-white-05); /* @kind color */
+  --stroke-focus: var(--colors-opacity-white-100); /* @kind color */
+  --stroke-highlight: var(--colors-cyan-400); /* @kind color */
+  --stroke-information: var(--colors-purple-500); /* @kind color */
+  --stroke-primary: var(--colors-opacity-white-15); /* @kind color */
+  --stroke-secondary: var(--colors-opacity-white-10); /* @kind color */
+  --stroke-success: var(--colors-green-500); /* @kind color */
+  --stroke-tertiary: var(--colors-opacity-white-05); /* @kind color */
+  --stroke-warning: var(--colors-yellow-400); /* @kind color */
+  --text-accent: var(--colors-cyan-200); /* @kind color */
+  --text-brand: var(--colors-orange-300); /* @kind color */
+  --text-critical: var(--colors-red-200); /* @kind color */
+  --text-disabled-2: var(--colors-tintedgray-800); /* @kind color */
+  --text-disabled: var(--colors-tintedgray-600); /* @kind color */
+  --text-information: var(--colors-purple-200); /* @kind color */
+  --text-inverse: var(--colors-gray-900); /* @kind color */
+  --text-on-brand: var(--colors-gray-950); /* @kind color */
+  --text-primary-2: var(--colors-tintedgray-100-2); /* @kind color */
+  --text-primary: var(--colors-tintedgray-100); /* @kind color */
+  --text-secondary: var(--colors-tintedgray-400); /* @kind color */
+  --text-success: var(--colors-green-200); /* @kind color */
+  --text-tertiary: var(--colors-tintedgray-500); /* @kind color */
+  --text-warning: var(--colors-yellow-200); /* @kind color */
+}

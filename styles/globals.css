@@ -1,0 +1,178 @@
+@import "./tokens/fonts.css";
+@import "./tokens/fig-tokens.css";
+@import "./tokens/colors.css";
+@import "./tokens/typography.css";
+@import "./tokens/spacing.css";
+
+* { box-sizing: border-box; }
+html, body { padding: 0; margin: 0; background: var(--surface-page); color: var(--text-primary); font-family: var(--font-sans); font-size: 14px; }
+a { color: var(--text-brand); text-decoration: none; }
+a:hover { text-decoration: underline; }
+input, textarea, select, button { font-family: var(--font-sans); font-size: 13px; }
+.mono { font-family: var(--font-mono); }
+.eyebrow { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-tertiary); }
+
+.pagina { max-width: 1240px; margin: 0 auto; padding: 20px 20px 60px; }
+.topo { display: flex; align-items: center; gap: 14px; height: 56px; padding: 0 20px; border-bottom: 1px solid var(--border-subtle); background: var(--surface-card); overflow-x: auto; }
+.topo.admin { background: var(--surface-inverse, #111); color: #fff; }
+.topo nav { display: flex; gap: 2px; }
+.topo nav a { padding: 5px 11px; border-radius: 8px; color: var(--text-secondary); font-size: 13px; white-space: nowrap; }
+.topo nav a.ativo { background: var(--bg-secondary); color: var(--text-primary); font-weight: 500; text-decoration: none; }
+.topo-divisor { width: 1px; height: 18px; background: var(--border-default); flex: none; }
+.topo.admin .topo-divisor { background: rgba(255,255,255,0.25); }
+.etiqueta { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; padding: 2px 6px; border: 1px solid var(--border-default); border-radius: 4px; color: var(--text-secondary); white-space: nowrap; }
+.faixa-demo { padding: 8px 20px; font-size: 12px; background: var(--bg-secondary); border-bottom: 1px solid var(--border-subtle); color: var(--text-secondary); }
+
+.cartao { background: var(--surface-card); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+.cartao h2 { font-size: 15px; margin: 0 0 12px; font-weight: 600; }
+.grade-cartoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.numero { background: var(--surface-card); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 14px 16px; }
+.numero .valor { font-size: 22px; font-weight: 600; margin-top: 6px; font-variant-numeric: tabular-nums; }
+.numero .valor.vazio { font-size: 16px; font-weight: 400; color: var(--text-tertiary); }
+.numero .nota { font-size: 12px; color: var(--text-tertiary); margin-top: 4px; }
+
+table.tab { width: 100%; border-collapse: collapse; font-size: 13px; }
+table.tab th { text-align: left; font-weight: 500; font-size: 11px; color: var(--text-tertiary); text-transform: uppercase; letter-spacing: 0.06em; padding: 8px; border-bottom: 1px solid var(--border-default); white-space: nowrap; }
+table.tab td { padding: 10px 8px; border-bottom: 1px solid var(--border-subtle); vertical-align: top; }
+table.tab td.num, table.tab th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+table.tab tr.nao-precificada td { background: var(--bg-secondary); }
+table.tab tr.motivo td { padding-top: 0; font-size: 12px; color: var(--text-secondary); }
+.rolagem { overflow-x: auto; }
+.vazio { color: var(--text-tertiary); }
+
+.selo { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border-default); color: var(--text-secondary); white-space: nowrap; }
+.selo.alerta { border-color: #D9A441; color: #8A5B00; }
+.selo.ok { border-color: #3C9A5F; color: #1F6B3B; }
+.selo.erro { border-color: #D92D20; color: #B42318; }
+
+.btn { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px; border-radius: 8px; border: 1px solid var(--border-default); background: var(--bg-secondary); color: var(--text-primary); cursor: pointer; font-weight: 500; }
+.btn.primario { background: var(--surface-brand); color: var(--text-inverse); border-color: transparent; }
+.btn.perigo { color: #B42318; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn.mini { height: 28px; padding: 0 10px; font-size: 12px; }
+.linha-acoes { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+.campo { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--text-secondary); }
+.campo input, .campo textarea, .campo select { height: 34px; padding: 0 10px; border: 1px solid var(--border-default); border-radius: 8px; background: var(--surface-card); color: var(--text-primary); min-width: 0; }
+.campo textarea { height: 64px; padding: 8px 10px; }
+.form-linha { display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-end; }
+.aviso { padding: 10px 12px; border-radius: 8px; background: var(--bg-secondary); border: 1px solid var(--border-default); font-size: 13px; margin-bottom: 12px; }
+.aviso.alerta { border-color: #D9A441; }
+.aviso.erro { border-color: #D92D20; color: #B42318; }
+.detalhe-linha { font-size: 12px; color: var(--text-secondary); margin-top: 6px; line-height: 1.5; }
+details > summary { cursor: pointer; font-size: 12px; color: var(--text-brand); }
+.titulo-caso { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.titulo-caso h1 { font-size: 20px; margin: 0; }
+
+@media (max-width: 700px) {
+  .pagina { padding: 12px 12px 40px; }
+}
+
+/* Fila em mestre-detalhe (mesmo desenho do app da Verzani): lista à esquerda, caso no centro, alçada à direita. */
+.pagina-cheia { padding: 0; }
+.mestre { display: grid; grid-template-columns: 320px minmax(0, 1fr); height: calc(100vh - 56px); }
+.lista { display: flex; flex-direction: column; min-height: 0; background: var(--surface-card); border-right: 1px solid var(--border-subtle); }
+.lista-topo { display: flex; flex-direction: column; gap: 10px; padding: 16px 16px 12px; border-bottom: 1px solid var(--border-subtle); }
+.lista-topo h2 { margin: 0; font-size: 15px; font-weight: 600; }
+.lista-topo input { height: 34px; padding: 0 10px; border: 1px solid var(--border-default); border-radius: 8px; background: var(--surface-card); color: var(--text-primary); }
+.lista-itens { flex: 1; min-height: 0; overflow: auto; }
+.item { display: flex; flex-direction: column; gap: 6px; width: 100%; padding: 12px 16px; text-align: left; border: 0; border-bottom: 1px solid var(--border-subtle); background: var(--surface-card); color: var(--text-primary); cursor: pointer; }
+.item.sel { background: var(--bg-secondary); box-shadow: inset 3px 0 0 var(--text-brand); }
+.item .linha { display: flex; align-items: center; gap: 8px; width: 100%; min-width: 0; }
+.item .sub { font-size: 12px; color: var(--text-secondary); }
+.pilulas { display: flex; border: 1px solid var(--border-default); border-radius: 999px; padding: 2px; background: var(--bg-secondary); }
+.pilulas button { flex: 1; border: 0; border-radius: 999px; padding: 4px 10px; font-size: 12px; cursor: pointer; background: transparent; color: var(--text-secondary); }
+.pilulas button.ativa { background: var(--surface-card); color: var(--text-primary); box-shadow: 0 0 0 1px var(--border-default); }
+.area-detalhe { min-height: 0; overflow: auto; }
+.grade-detalhe { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 20px; padding: 20px 24px; align-items: start; }
+.coluna { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.coluna .cartao, .coluna .grade-cartoes, .coluna .aviso { margin-bottom: 0; }
+.cabeca-caso { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; row-gap: 8px; }
+.cabeca-caso h2 { margin: 0; font-size: 18px; white-space: nowrap; }
+.secao { padding: 14px 16px; border-top: 1px solid var(--border-subtle); }
+.secao:first-child { border-top: 0; }
+.cartao.sem-padding { padding: 0; }
+.info-grade { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 20px; margin-top: 12px; }
+.info-grade > div { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.info-grade .v { font-size: 13px; font-weight: 500; overflow-wrap: anywhere; }
+.origem { font-family: var(--font-mono); font-size: 11px; color: var(--text-secondary); border: 1px solid var(--border-default); border-radius: 6px; padding: 1px 7px; white-space: nowrap; }
+.resumo { margin: 10px 0 0; font-size: 13px; line-height: 1.65; color: var(--text-secondary); white-space: pre-wrap; overflow-wrap: anywhere; }
+.painel { display: flex; flex-direction: column; gap: 12px; }
+.painel .campo input, .painel .campo textarea { width: 100%; box-sizing: border-box; }
+.painel .btn { justify-content: center; width: 100%; }
+.destaque-valor { display: flex; flex-direction: column; gap: 8px; padding: 16px; border: 1px solid var(--border-subtle); border-radius: 12px; background: var(--bg-secondary); }
+.destaque-valor .grande { font-family: var(--font-mono); font-size: 30px; }
+.kv { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; padding: 6px 0; border-bottom: 1px solid var(--border-subtle); }
+.kv span:first-child { color: var(--text-secondary); }
+.btn-icone { border: 0; background: transparent; padding: 2px; cursor: pointer; color: var(--text-tertiary); font-size: 12px; }
+.mestre > *, .grade-detalhe > * { min-width: 0; }
+@media (max-width: 1100px) { .grade-detalhe { grid-template-columns: minmax(0, 1fr); } .info-grade { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .mestre { grid-template-columns: minmax(0, 1fr); height: auto; } .grade-cartoes { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); } .lista-itens { max-height: 50vh; } .grade-detalhe { padding: 16px; } .info-grade { grid-template-columns: 1fr; } }
+
+/* Banco de laudos (cartão Insalubridade: laudos) */
+.laudos-grade { display: grid; gap: 12px; }
+.laudos-grupo { padding: 12px; border: 1px solid var(--border-subtle); border-radius: 12px; background: var(--bg-secondary); min-width: 0; }
+.laudos-itens { max-height: 220px; overflow: auto; }
+@media (max-width: 760px) { .laudos-grade { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+
+/* Tabela de pedidos no formato da Verzani */
+.ped-grade { display: grid; gap: 10px; align-items: center; padding: 8px 16px; }
+.ped-cabeca { background: var(--bg-secondary); border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); padding-top: 10px; padding-bottom: 10px; }
+.ped-num { text-align: right; font-variant-numeric: tabular-nums; font-size: 12px; white-space: nowrap; }
+.ped-linha { border-bottom: 1px solid var(--border-subtle); background: var(--surface-card); }
+.ped-linha.corrigida { background: var(--bg-brand-bg-primary, #FFF7ED); }
+.ped-linha.nao-precificada { background: var(--bg-secondary); }
+.ped-nome { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.ped-acoes { display: flex; column-gap: 12px; row-gap: 2px; flex-wrap: wrap; }
+.ped-acoes button, .ped-editado button { border: 0; background: transparent; padding: 0; font-size: 11px; color: var(--text-tertiary); cursor: pointer; }
+.ped-acoes button:hover, .ped-editado button:hover { color: var(--text-brand); }
+.ped-editado { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-family: var(--font-mono); font-size: 10px; color: var(--text-brand); }
+.ped-risco { font-weight: 500; }
+.ped-extra { padding: 0 16px 10px; }
+.ped-reflexo { padding: 3px 0; font-size: 12px; color: var(--text-secondary); }
+.ped-rodape { border-bottom: 1px solid var(--border-subtle); font-size: 12px; color: var(--text-secondary); }
+.ped-rodape.forte { background: var(--bg-secondary); color: var(--text-primary); font-weight: 500; }
+.ped-total { background: var(--bg-secondary); padding-top: 12px; padding-bottom: 12px; font-size: 13px; font-weight: 500; }
+.ped-destaque { font-size: 13px; color: var(--text-brand); }
+.campo-afixo { display: flex; align-items: center; gap: 4px; height: 32px; padding: 0 8px; border: 1px solid var(--border-default); border-radius: 8px; background: var(--surface-card); font-size: 11px; color: var(--text-tertiary); min-width: 0; }
+.campo-afixo input { border: 0; outline: 0; background: transparent; width: 100%; min-width: 0; text-align: right; font-family: var(--font-mono); font-size: 12px; color: var(--text-primary); }
+.campo-afixo:focus-within { border-color: var(--text-brand); }
+.ped-sem-preco { display: block; font-size: 10px; color: var(--text-brand); margin-top: 1px; }
+.ped-risco { line-height: 1.35; }
+
+/* Caso em validação: uma coluna, ações no cabeçalho e abas, como a tela /casos da Verzani. */
+.detalhe-uma-coluna { padding: 20px 24px; }
+.cabeca-acoes { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.btn.fantasma { background: transparent; border-color: transparent; color: var(--text-tertiary); }
+.btn.fantasma:hover:not(:disabled) { background: var(--bg-secondary); color: var(--text-primary); }
+.abas { display: flex; gap: 6px; }
+.menu-raiz { position: relative; }
+.menu-suspenso { position: absolute; top: calc(100% + 6px); right: 0; z-index: 30; width: 340px; display: flex; flex-direction: column; background: var(--surface-card); border: 1px solid var(--border-default); border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,0.12); overflow: hidden; }
+.menu-item { display: flex; flex-direction: column; gap: 2px; padding: 10px 14px; text-align: left; cursor: pointer; border: 0; border-top: 1px solid var(--border-subtle); background: transparent; color: var(--text-primary); }
+.menu-item:first-child { border-top: 0; }
+.menu-item:hover { background: var(--bg-secondary); }
+.menu-item-titulo { display: flex; align-items: baseline; gap: 8px; font-size: 13px; font-weight: 600; }
+.menu-item-tempo { margin-left: auto; font-size: 10px; font-weight: 400; color: var(--text-tertiary); white-space: nowrap; }
+.menu-item-desc { font-size: 11px; line-height: 1.45; color: var(--text-tertiary); }
+.menu-rodape { padding: 8px 14px; border-top: 1px solid var(--border-subtle); background: var(--bg-secondary); font-size: 11px; line-height: 1.45; color: var(--text-secondary); }
+.modal-fundo { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,0.35); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.modal { width: 100%; max-width: 460px; background: var(--surface-card); border-radius: 12px; border: 1px solid var(--border-subtle); padding: 20px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 16px 40px rgba(0,0,0,0.18); }
+.modal h3 { margin: 0; font-size: 16px; font-weight: 600; }
+.modal p { margin: 0; font-size: 13px; line-height: 1.5; color: var(--text-secondary); }
+.historico-item { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 12px; padding-bottom: 14px; }
+.historico-item:last-child { padding-bottom: 0; }
+
+/* Ícone "i" com caixa de explicação (components/Dica.tsx). */
+.dica { position: relative; display: inline-flex; vertical-align: middle; }
+.dica-botao { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; padding: 0; border: 0; background: transparent; cursor: help; color: var(--text-tertiary); }
+.dica-botao.aberto, .dica-botao:hover { color: var(--text-brand); }
+.dica-caixa { position: absolute; top: 22px; z-index: 40; width: 280px; max-width: calc(100vw - 48px); display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; background: var(--surface-card); border: 1px solid var(--border-default); border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,0.14); font-family: var(--font-sans, inherit); font-size: 12px; line-height: 1.45; font-weight: 400; color: var(--text-secondary); text-align: left; text-transform: none; letter-spacing: normal; white-space: normal; }
+.dica-caixa.direita { right: -4px; }
+.dica-caixa.esquerda { left: -4px; }
+.dica-caixa strong { font-size: 12px; font-weight: 600; color: var(--text-primary); }
+.ped-cab-dica { display: inline-flex; align-items: center; justify-content: flex-end; gap: 3px; }
+.copiar-cnj { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; margin-left: 2px; flex-shrink: 0; border-radius: 6px; cursor: pointer; color: var(--text-tertiary); }
+.copiar-cnj:hover { background: var(--bg-secondary); color: var(--text-primary); }
+.copiar-cnj.copiado { color: #15803D; }
+/* Aviso de nova audiência no painel de alçada (mesmo desenho do app da Verzani). */
+.aviso-audiencia { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border-radius: 10px; border: 1px solid #E8C467; background: #FFF8DB; font-size: 12.5px; line-height: 1.5; color: var(--text-primary); }
