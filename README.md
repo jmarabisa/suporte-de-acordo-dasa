@@ -67,7 +67,7 @@ npx tsc --noEmit && npm run build
 | `DASA_CUSTOMER_ID` | Customer da Dasa na plataforma. Padrão 176. |
 | `DASA_REALM_MONITORING` | Realm da Dasa em `monitoring.updates`, de onde vem a audiência. Padrão `019e8dbc-7155-7372-aaf6-d05cbf42f338` (183 de 200 processos da Dasa com audiência no monitoramento têm eventos nesse realm, conferido em 01/12/2026; é o mesmo realm da Dasa no japi). |
 | `DASA_TEMPLATE_ID` | Template da Rivet de Suporte de Acordo da Dasa. Padrão 1423 ("Suporte de Acordo - Dasa", clonado do 1343 da Rede Américas em 01/12/2026). |
-| `DASA_DOMINIOS_PIPEK`, `DASA_DOMINIOS_DASA` | Domínios de e-mail (separados por vírgula) de cada grupo. O domínio da Enter (`getenter.ai`) é fixo. Domínio fora das listas é negado. |
+| `DASA_DOMINIOS_PIPEK`, `DASA_DOMINIOS_DASA` | Domínios de e-mail (separados por vírgula) de cada grupo. Os domínios da Enter (`getenter.ai` e `talismanai.co`) são fixos. Domínio fora das listas é negado. |
 | `CONTROL_ROOM_USER_EMAIL_HEADER` | Header do e-mail do login, se diferente dos candidatos padrão (`x-enter-email` e outros). |
 | `ENTER_REFRESH_TOKEN` e `ENTER_COGNITO_DEVICE_KEY` | Credencial da plataforma para disparar cálculo e Rivet (tela Processamentos): refresh token do Cognito de uma pessoa da Enter com `internal_admin` e a chave do dispositivo do mesmo navegador (sem ela o Cognito responde "Invalid Refresh Token"). Cai com logout global; a tela avisa. |
 | `ENTER_API_TOKEN` | Alternativa sem expiração: token de service account. Tem prioridade sobre o refresh token. |
