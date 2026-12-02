@@ -49,7 +49,7 @@ function Tela({ eu }: { eu: Eu }) {
       <section className="cartao">
         <h2>Adicionar casos</h2>
         <p className="detalhe-linha" style={{ marginTop: 0, marginBottom: 10 }}>
-          Cole os números dos processos (até {MAX_POR_LOTE}). Processo que já tem execução da Rivet entra direto. Os outros passam pelo cálculo trabalhista e depois pela Rivet, e entram no app sozinhos no fim. Só processos da Dasa geridos pela Enter.
+          Cole os números dos processos (até {MAX_POR_LOTE}). Processo que já tem execução da Rivet entra direto. Os outros passam pelo cálculo trabalhista e depois pela Rivet, e entram no app sozinhos no fim. Só processos da Dasa.
         </p>
         <label className="campo">Números dos processos
           <textarea value={texto} onChange={(e) => setTexto(e.target.value)} style={{ height: 96 }} placeholder={"0000000-00.0000.0.00.0000\n0000000-00.0000.0.00.0000"} />

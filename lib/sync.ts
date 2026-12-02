@@ -21,7 +21,8 @@ function exigirTemplate(): number {
 
 /**
  * Execução 'done' mais recente por document_group do customer, com a Rivet da Dasa.
- * Só casos geridos pela Enter (managed_by_us), o mesmo universo do app da Verzani (lib/sync.ts de lá).
+ * Sem filtro de managed_by_us (diferente da Verzani): a Rivet 1423 só roda quando a Enter dispara, então a execução
+ * já é o sinal. Os casos do QL vêm da captura do tribunal com managed_by_us = false (12 de 16 da lista de acordo, 02/12).
  */
 export async function buscarElegiveis(cnjs?: string[]): Promise<{ document_group_id: number; cnj: string; execution_id: number }[]> {
   const t = exigirTemplate();
@@ -30,7 +31,7 @@ export async function buscarElegiveis(cnjs?: string[]): Promise<{ document_group
        from black_pearl.document_group dg
        join black_pearl.execution ex on ex.document_group_id = dg.document_group_id
         and ex.template_id = $2 and ex.status = 'done' and ex.shadowed_execution_id is null
-      where dg.customer_id = $1 and dg.deleted_at is null and dg.managed_by_us = true
+      where dg.customer_id = $1 and dg.deleted_at is null
         ${cnjs?.length ? "and dg.unique_identifier_value = any($3)" : ""}
       order by dg.unique_identifier_value, ex.created_at desc, ex.execution_id desc`,
     cnjs?.length ? [customerId(), t, cnjs] : [customerId(), t]);
