@@ -13,9 +13,8 @@ test("caso em validação na mesma execução fica (não apaga correção à toa
   assert.equal(deveImportar({ estagio: "validacao", execution_id_referencia: 10 }, 10), false));
 test("caso já com a Dasa nunca é trocado pelo sync", () =>
   assert.equal(deveImportar({ estagio: "dasa", execution_id_referencia: 9 }, 10), false));
-test("o sync busca todo caso da Dasa com a Rivet, gerido pela Enter ou não (QL vem da captura), um por CNJ", () => {
-  assert.doesNotMatch(sync, /dg\.managed_by_us = true/);
-  assert.match(sync, /dg\.customer_id = \$1/);
+test("o sync só busca casos geridos pela Enter, um por CNJ", () => {
+  assert.match(sync, /dg\.managed_by_us = true/);
   assert.match(sync, /distinct on \(dg\.unique_identifier_value\)/);
 });
 test("a regra vale de novo dentro da transação, com a linha travada", () => {

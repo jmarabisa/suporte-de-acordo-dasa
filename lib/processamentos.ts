@@ -98,7 +98,7 @@ const INSERIR = `insert into ai_deployment.dasa_acordo_processamentos
 
 /**
  * Adicionar casos (só a Enter). Cada CNJ: já tem execução 'done' da Rivet -> entra direto (etapa de entrada);
- * senão -> cálculo + Rivet, que exige credencial. Mesmo universo do sync: customer da Dasa, gerido pela Enter ou não.
+ * senão -> cálculo + Rivet, que exige credencial. Mesmo universo do sync: customer da Dasa, managed_by_us.
  * Tudo em poucas consultas em lote, para responder dentro dos 5 s do ingresso; o trabalho pesado fica no avanço.
  */
 export async function adicionarCasos(cnjs: string[], autor: UsuarioAtual): Promise<ResultadoLote[]> {
@@ -109,7 +109,7 @@ export async function adicionarCasos(cnjs: string[], autor: UsuarioAtual): Promi
     `select cnj from ai_deployment.dasa_acordo_processamentos where status = 'andamento' and cnj = any($1)`, [cnjs]);
   const { rows: dgs } = await mainDb().query(
     `select document_group_id, unique_identifier_value as cnj from black_pearl.document_group
-      where customer_id = $1 and deleted_at is null and unique_identifier_value = any($2)`,
+      where customer_id = $1 and deleted_at is null and managed_by_us = true and unique_identifier_value = any($2)`,
     [customerId(), cnjs]);
   const dgsPorCnj = new Map<string, number[]>();
   for (const d of dgs) dgsPorCnj.set(d.cnj, [...(dgsPorCnj.get(d.cnj) ?? []), Number(d.document_group_id)]);
