@@ -8,10 +8,13 @@ test("negar por padrão: domínio desconhecido não vira grupo nenhum", () => {
   assert.equal(grupoPorEmail("a@gmail.com", L), null);
   assert.equal(grupoPorEmail("sem-arroba", L), null);
   assert.equal(grupoPorEmail("a@getenter.ai.evil.com", L), null);
+  assert.equal(grupoPorEmail("a@talismanai.co.evil.com", L), null);
+  assert.equal(grupoPorEmail("a@talismanai.com", L), null);
 });
 
 test("três grupos por domínio", () => {
   assert.equal(grupoPorEmail("a@getenter.ai", L), "enter");
+  assert.equal(grupoPorEmail("Luccas.Castanheira@TalismanAI.co", L), "enter");
   assert.equal(grupoPorEmail("A@Pipek.Exemplo", L), "pipek");
   assert.equal(grupoPorEmail("a@cliente.exemplo", L), "dasa");
   assert.equal(grupoPorEmail("a@pipek.exemplo", { pipek: [], dasa: [] }), null);

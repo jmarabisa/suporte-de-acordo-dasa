@@ -3,11 +3,14 @@ import type { Grupo } from "./types.ts";
 
 export interface ListasDominio { pipek: string[]; dasa: string[] }
 
+/** Domínios da Enter, fixos: o nome comercial e o da Talisman (e-mails antigos do time, como o do Luccas). */
+const DOMINIOS_ENTER = ["getenter.ai", "talismanai.co"];
+
 /** Negar por padrão: só domínio reconhecido vira grupo. Domínio da Enter é fixo. */
 export function grupoPorEmail(email: string, listas: ListasDominio): Grupo | null {
   const dominio = (email.split("@")[1] || "").toLowerCase();
   if (!dominio) return null;
-  if (dominio === "getenter.ai") return "enter";
+  if (DOMINIOS_ENTER.includes(dominio)) return "enter";
   if (listas.pipek.includes(dominio)) return "pipek";
   if (listas.dasa.includes(dominio)) return "dasa";
   return null;
